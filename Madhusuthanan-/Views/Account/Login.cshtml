@@ -1,0 +1,38 @@
+﻿@model Madhusuthanan_.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "_Layout";
+}
+
+<div class="container" style="max-width:480px;margin-top:60px;">
+    <h3 class="text-center">Leave Management - Sign In</h3>
+
+    @if (TempData["Error"] != null) {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <form asp-action="Login" method="post" novalidate>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <button class="btn btn-primary w-100">Sign In</button>
+        <div class="text-center mt-2"><a href="#">Forgot password?</a></div>
+    </form>
+    <div class="text-center mt-3">
+        <a asp-controller="Account" asp-action="Register">Dont have an account? Register</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

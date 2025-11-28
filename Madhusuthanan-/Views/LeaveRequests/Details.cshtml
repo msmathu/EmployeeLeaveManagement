@@ -1,0 +1,33 @@
+﻿
+@model Madhusuthanan_.ViewModels.LeaveDetailsVM
+@{
+    Layout = "_Layout";
+}
+<div class="container mt-4" style="max-width:700px;">
+    <h4>Details</h4>
+    <table class="table">
+        <tr><th>Employee</th><td>@Model.EmployeeName</td></tr>
+        <tr><th>Leave Type</th><td>@Model.LeaveType</td></tr>
+        <tr><th>From</th><td>@Model.FromDate.ToString("yyyy-MM-dd")</td></tr>
+        <tr><th>To</th><td>@Model.ToDate.ToString("yyyy-MM-dd")</td></tr>
+        <tr><th>Days</th><td>@Model.Days</td></tr>
+        <tr><th>Status</th><td>@Model.Status</td></tr>
+        <tr><th>Reason</th><td>@Model.Reason</td></tr>
+        <tr><th>Manager Comment</th><td>@Model.ManagerComment</td></tr>
+    </table>
+
+    @if (User.IsInRole("Manager") && Model.Status == "Pending")
+    {
+        <form asp-action="ApproveOrDecline" method="post">
+            <input type="hidden" name="leaveRequestId" value="@Model.LeaveRequestId" />
+            <div class="mb-3">
+                <label>Manager Comment</label>
+                <textarea name="managerComment" class="form-control" required></textarea>
+            </div>
+            <button name="action" value="approve" class="btn btn-success">Approve</button>
+            <button name="action" value="decline" class="btn btn-danger">Decline</button>
+        </form>
+    }
+
+    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary mt-3">Back</a>
+</div>

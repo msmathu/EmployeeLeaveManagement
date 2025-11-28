@@ -1,0 +1,64 @@
+﻿@model Madhusuthanan_.ViewModels.LeaveRequestVM
+@{
+    Layout = "_Layout";
+}
+<div class="container" style="max-width:800px;margin-top:20px;">
+    <h4>@(Model.LeaveRequestId.HasValue ? "Edit Leave Request" : "Create Leave Request")</h4>
+    <form asp-action="CreateEdit" method="post">
+        <input asp-for="LeaveRequestId" type="hidden" />
+        <div class="mb-3">
+            <label asp-for="EmployeeId" class="form-label">Employee</label>
+            <select asp-for="EmployeeId" asp-items="Model.EmployeeList" class="form-control"></select>
+            <span asp-validation-for="EmployeeId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LeaveTypeId" class="form-label">Leave Type</label>
+            <select asp-for="LeaveTypeId" asp-items="Model.LeaveTypes" class="form-control"></select>
+            <span asp-validation-for="LeaveTypeId" class="text-danger"></span>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="FromDate"></label>
+                <input asp-for="FromDate" class="form-control" type="date" id="FromDate" />
+                <span asp-validation-for="FromDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="ToDate"></label>
+                <input asp-for="ToDate" class="form-control" type="date" id="ToDate" />
+                <span asp-validation-for="ToDate" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Days"></label>
+            <input asp-for="Days" class="form-control" id="Days" />
+            <span asp-validation-for="Days" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Reason"></label>
+            <textarea asp-for="Reason" class="form-control"></textarea>
+            <span asp-validation-for="Reason" class="text-danger"></span>
+        </div>
+
+        <button class="btn btn-primary">Submit</button>
+        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function calculateDays() {
+            let from = document.getElementById('FromDate').value;
+            let to = document.getElementById('ToDate').value;
+            if (!from || !to) return;
+            let diff = (new Date(to) - new Date(from)) / (1000 * 60 * 60 * 24) + 1;
+            if (diff > 0) document.getElementById('Days').value = diff;
+        }
+        document.getElementById('FromDate').addEventListener('change', calculateDays);
+        document.getElementById('ToDate').addEventListener('change', calculateDays);
+    </script>
+}

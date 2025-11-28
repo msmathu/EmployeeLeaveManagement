@@ -1,0 +1,94 @@
+﻿@model Madhusuthanan_.ViewModels.DashboardViewModel
+
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "_Layout";
+}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4>Leave Requests</h4>
+            <small>@Model.CurrentUserName ( @Model.Role )</small>
+        </div>
+        <div>
+            <a asp-controller="LeaveRequests" asp-action="Create" class="btn btn-primary">New Leave Request</a>
+            <a asp-controller="LeaveBalances" asp-action="Index" class="btn btn-outline-secondary">Leave Balance</a>
+        </div>
+    </div>
+
+    <form class="row g-2 mb-3" method="get" asp-action="Index">
+        <div class="col-md-2">
+            <input type="date" name="from" class="form-control" value="@Model.FromDate" />
+        </div>
+        <div class="col-md-2">
+            <input type="date" name="to" class="form-control" value="@Model.ToDate" />
+        </div>
+        <div class="col-md-2">
+            <select name="status" class="form-control">
+                <option value="All">All</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Declined</option>
+                <option>Withdrawn</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="text" name="employeeName" class="form-control" placeholder="Employee name" value="@Model.EmployeeName" />
+        </div>
+        <div class="col-md-3 text-end">
+            <button class="btn btn-success">Filter</button>
+        </div>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Request ID</th>
+                <th>Employee</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Days</th>
+                <th>Status</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model.Requests)
+            {
+                <tr>
+                    <td>@r.LeaveRequestId</td>
+                    <td>@r.EmployeeName</td>
+                    <td>@r.LeaveType</td>
+                    <td>@r.FromDate.ToString("yyyy-MM-dd")</td>
+                    <td>@r.ToDate.ToString("yyyy-MM-dd")</td>
+                    <td>@r.Days</td>
+                    <td>@r.Status</td>
+                    <td>@r.SubmittedOn.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a asp-controller="LeaveRequests" asp-action="Details" asp-route-id="@r.LeaveRequestId" class="btn btn-sm btn-info">View</a>
+
+                        @if (Model.Role == "Employee" && r.Status == "Pending")
+                        {
+                            <a asp-controller="LeaveRequests" asp-action="Edit" asp-route-id="@r.LeaveRequestId" class="btn btn-sm btn-warning">Edit</a>
+                            <form asp-controller="LeaveRequests" asp-action="Withdraw" method="post" style="display:inline;">
+                                <input type="hidden" name="id" value="@r.LeaveRequestId" />
+                                <button class="btn btn-sm btn-danger" onclick="return confirm('Withdraw request?')">Withdraw</button>
+                            </form>
+                        }
+                        @if (Model.Role == "Manager" && r.Status == "Pending")
+                        {
+                            <a asp-controller="LeaveRequests" asp-action="Details" asp-route-id="@r.LeaveRequestId" class="btn btn-sm btn-success">Manage</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div>
+        Page @Model.Page of @((Model.Total + Model.PageSize - 1) / Model.PageSize)
+    </div>
+</div>
